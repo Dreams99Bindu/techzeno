@@ -324,17 +324,17 @@ This project is proprietary to Techzeno Solutions.
 
 ## Support
 
-For support or questions, contact: info@techzeno.com
+For support or questions, contact: info@techzenosolutions.com
 
 ## Company Information
 
 **Techzeno Solutions**
 Building Websites. Growing Businesses.
 
-- 📧 Email: info@techzeno.com
-- 📞 Phone: +91 98765 43210
-- 🌐 Website: www.techzeno.com
-- 📍 Location: New Delhi, India
+- 📧 Email: info@techzenosolutions.com
+- 📞 Phone: +91 63749 23414
+- 🌐 Website: https://www.techzenosolutions.com
+- 📍 Address: 07, PN Nagar, JJ Nagar Road, Kuniyamuthur, Coimbatore, 641008
 
 ---
 

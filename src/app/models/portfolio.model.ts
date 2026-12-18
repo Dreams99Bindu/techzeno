@@ -7,4 +7,6 @@ export interface PortfolioProject {
   category: string;
   link?: string;
   details?: string;
+  outcome?: string;
+  previewTheme?: 'web' | 'mobile' | 'enterprise' | 'ai' | 'crm' | 'erp';
 }

@@ -8,8 +8,8 @@
   </div>
 
   <div class="author">
-    <div class="avatar">
-      {{ testimonial.name.charAt(0) }}{{ testimonial.name.split(' ')[1].charAt(0) }}
+    <div class="avatar" [attr.aria-label]="testimonial.name + ' avatar'">
+      {{ getInitials(testimonial.name) }}
     </div>
     <div class="author-info">
       <h4>{{ testimonial.name }}</h4>

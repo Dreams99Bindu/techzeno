@@ -1,51 +1,154 @@
 <!-- Hero Section -->
-<section class="hero" [@slideInLeft]>
+<section class="hero" aria-label="Hero">
+  <div class="hero-bg-effects" aria-hidden="true">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
+    <div class="hero-grid"></div>
+  </div>
+
   <div class="hero-container">
-    <div class="hero-content">
+    <div class="hero-content" [@slideInLeft]>
+      <span class="hero-badge">Premium Web Development Agency</span>
       <h1 class="hero-title">
         Building Websites.<br>Growing Businesses.
       </h1>
+      <p class="hero-value-prop">
+        Techzeno Solutions designs and builds custom web applications, e-commerce platforms, and enterprise software that help businesses grow online.
+      </p>
       <p class="hero-subtitle">
         Professional web development solutions that drive growth and engagement.
         We create modern, responsive websites tailored to your business needs.
       </p>
       <div class="hero-cta">
-        <a routerLink="/contact" class="btn btn-primary">Start Your Project</a>
-        <a href="#services" (click)="scrollToSection('services')" class="btn btn-outline">Learn More</a>
+        <a routerLink="/contact" class="btn btn-primary">
+          Start Your Project
+          <span class="btn-icon" aria-hidden="true">→</span>
+        </a>
+        <a href="#services" (click)="scrollToSection('services'); $event.preventDefault()" class="btn btn-outline">
+          Learn More
+        </a>
       </div>
-      <div class="hero-stats">
-        <div class="stat">
-          <h3>50+</h3>
-          <p>Projects Delivered</p>
+
+      <div class="trust-indicators" aria-label="Trust indicators">
+        <div class="trust-pill" *ngFor="let item of trustIndicators">
+          <span class="trust-icon" aria-hidden="true">{{ item.icon }}</span>
+          <span>{{ item.label }}</span>
         </div>
-        <div class="stat">
-          <h3>30+</h3>
-          <p>Happy Clients</p>
-        </div>
-        <div class="stat">
-          <h3>8+</h3>
-          <p>Years Experience</p>
+      </div>
+
+      <div class="hero-stats" #statsSection>
+        <div class="stat" *ngFor="let stat of stats">
+          <div class="stat-icon" aria-hidden="true">{{ stat.icon }}</div>
+          <div class="stat-content">
+            <h3>
+              <span class="stat-value">{{ stat.displayValue }}</span>{{ stat.suffix }}
+            </h3>
+            <p>{{ stat.label }}</p>
+          </div>
         </div>
       </div>
     </div>
+
     <div class="hero-image" [@slideInRight]>
-      <div class="floating-card card-1">
-        <span class="icon">⚡</span>
-        <p>Angular Development</p>
+      <div class="dashboard-mockup" aria-hidden="true">
+        <div class="mockup-header">
+          <div class="mockup-dots"><span></span><span></span><span></span></div>
+          <span class="mockup-title">techzeno.dev/dashboard</span>
+        </div>
+        <div class="mockup-body">
+          <div class="mockup-sidebar">
+            <div class="sidebar-item active"></div>
+            <div class="sidebar-item"></div>
+            <div class="sidebar-item"></div>
+            <div class="sidebar-item"></div>
+          </div>
+          <div class="mockup-main">
+            <div class="mockup-metrics">
+              <div class="metric-card">
+                <span class="metric-label">Revenue</span>
+                <span class="metric-value">+24%</span>
+                <div class="metric-bar" style="--height: 70%"></div>
+              </div>
+              <div class="metric-card">
+                <span class="metric-label">Users</span>
+                <span class="metric-value">12.4k</span>
+                <div class="metric-bar" style="--height: 55%"></div>
+              </div>
+              <div class="metric-card">
+                <span class="metric-label">Uptime</span>
+                <span class="metric-value">99.9%</span>
+                <div class="metric-bar" style="--height: 90%"></div>
+              </div>
+            </div>
+            <div class="mockup-chart">
+              <div class="chart-bar" style="--h: 40%"></div>
+              <div class="chart-bar" style="--h: 65%"></div>
+              <div class="chart-bar" style="--h: 45%"></div>
+              <div class="chart-bar" style="--h: 80%"></div>
+              <div class="chart-bar" style="--h: 60%"></div>
+              <div class="chart-bar" style="--h: 95%"></div>
+              <div class="chart-bar" style="--h: 75%"></div>
+            </div>
+            <div class="mockup-code">
+              <div class="code-line"><span class="code-keyword">const</span> app = <span class="code-fn">createApp</span>();</div>
+              <div class="code-line">app.<span class="code-fn">use</span>(<span class="code-str">'performance'</span>);</div>
+              <div class="code-line">app.<span class="code-fn">deploy</span>(<span class="code-str">'production'</span>);</div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="floating-card card-2">
-        <span class="icon">💻</span>
-        <p>Web Applications</p>
+
+      <div class="floating-card card-1" [@fadeInUp]>
+        <span class="icon" aria-hidden="true">⚡</span>
+        <div class="card-text">
+          <span class="card-label">Expertise</span>
+          <p>Angular Development</p>
+        </div>
       </div>
-      <div class="floating-card card-3">
-        <span class="icon">🚀</span>
-        <p>Performance First</p>
+      <div class="floating-card card-2" [@fadeInUp]>
+        <span class="icon" aria-hidden="true">💻</span>
+        <div class="card-text">
+          <span class="card-label">Solutions</span>
+          <p>Web Applications</p>
+        </div>
       </div>
-      <div class="hero-illustration">
-        <div class="circle circle-1"></div>
-        <div class="circle circle-2"></div>
-        <div class="circle circle-3"></div>
+      <div class="floating-card card-3" [@fadeInUp]>
+        <span class="icon" aria-hidden="true">🚀</span>
+        <div class="card-text">
+          <span class="card-label">Approach</span>
+          <p>Performance First</p>
+        </div>
       </div>
+    </div>
+  </div>
+
+  <button
+    type="button"
+    class="scroll-indicator"
+    (click)="scrollToSection('trusted-by')"
+    aria-label="Scroll to explore more"
+  >
+    <span class="scroll-text">Explore</span>
+    <span class="scroll-arrow" aria-hidden="true"></span>
+  </button>
+</section>
+
+<!-- Trusted By -->
+<section class="trusted-by" id="trusted-by" appScrollReveal>
+  <div class="container">
+    <p class="trusted-label">Trusted By Growing Businesses</p>
+    <div class="client-logos">
+      <div class="client-logo" *ngFor="let client of trustedClients">
+        <span class="client-initials" aria-hidden="true">{{ client.initials }}</span>
+        <span class="client-name">{{ client.name }}</span>
+      </div>
+    </div>
+    <div class="google-rating" aria-label="Google rating 4.9 out of 5 stars">
+      <div class="rating-stars" aria-hidden="true">★★★★★</div>
+      <span class="rating-score">4.9</span>
+      <span class="rating-text">on Google Reviews</span>
+      <span class="rating-count">· 30+ Happy Clients</span>
     </div>
   </div>
 </section>
@@ -57,24 +160,38 @@
       <span class="subtitle">Who We Are</span>
       <h2>Welcome to Techzeno Solutions</h2>
       <p class="intro-text">
-        We are a team of passionate developers and designers dedicated to creating exceptional digital experiences. 
-        With over 8 years of expertise in web development, we've helped numerous businesses transform their ideas 
+        We are a team of passionate developers and designers dedicated to creating exceptional digital experiences.
+        With over 8 years of expertise in web development, we've helped numerous businesses transform their ideas
         into powerful, scalable web solutions.
       </p>
       <p class="intro-text">
-        Our approach combines strategic thinking with technical excellence. We don't just build websites—we build 
+        Our approach combines strategic thinking with technical excellence. We don't just build websites—we build
         businesses. Every project is a partnership, and your success is our mission.
       </p>
       <div class="tech-stack">
         <h3>Our Technology Stack</h3>
         <div class="tech-tags">
-          <span class="tech-tag">Angular 17+</span>
-          <span class="tech-tag">TypeScript</span>
+          <span class="tech-tag">Angular</span>
+          <span class="tech-tag">React</span>
           <span class="tech-tag">Node.js</span>
-          <span class="tech-tag">MongoDB</span>
-          <span class="tech-tag">SCSS</span>
-          <span class="tech-tag">Firebase</span>
+          <span class="tech-tag">Java</span>
+          <span class="tech-tag">Spring Boot</span>
+          <span class="tech-tag">Flutter</span>
+          <span class="tech-tag">AWS</span>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Success Metrics -->
+<section class="success-metrics" aria-label="Success metrics">
+  <div class="container">
+    <div class="metrics-grid">
+      <div class="metric-card-item" *ngFor="let metric of successMetrics; let i = index" appScrollReveal [scrollRevealDelay]="i * 80 + 'ms'">
+        <span class="metric-icon" aria-hidden="true">{{ metric.icon }}</span>
+        <span class="metric-value">{{ metric.value }}</span>
+        <span class="metric-label">{{ metric.label }}</span>
       </div>
     </div>
   </div>
@@ -97,7 +214,30 @@
     </div>
 
     <div class="services-cta">
-      <a routerLink="/services" class="btn btn-outline">View All Services →</a>
+      <a routerLink="/services" class="btn btn-outline">
+        View All Services
+        <span class="btn-icon" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Conversion CTAs -->
+<section class="conversion-ctas" aria-label="Get started options">
+  <div class="container">
+    <div class="cta-grid">
+      <a
+        *ngFor="let cta of conversionCtas; let i = index"
+        [routerLink]="cta.link"
+        class="conversion-card"
+        appScrollReveal
+        [scrollRevealDelay]="i * 100 + 'ms'"
+      >
+        <span class="cta-icon" aria-hidden="true">{{ cta.icon }}</span>
+        <h3>{{ cta.title }}</h3>
+        <p>{{ cta.description }}</p>
+        <span class="cta-arrow" aria-hidden="true">→</span>
+      </a>
     </div>
   </div>
 </section>
@@ -112,8 +252,8 @@
     ></app-section-header>
 
     <div class="benefits-grid">
-      <div class="benefit-card" *ngFor="let benefit of whyChooseUs; let i = index" [@fadeInUp]>
-        <div class="benefit-icon">{{ benefit.icon }}</div>
+      <div class="benefit-card" *ngFor="let benefit of whyChooseUs" appScrollReveal>
+        <div class="benefit-icon" aria-hidden="true">{{ benefit.icon }}</div>
         <h3>{{ benefit.title }}</h3>
         <p>{{ benefit.description }}</p>
       </div>
@@ -121,8 +261,8 @@
   </div>
 </section>
 
-<!-- Process Section -->
-<section class="process-section">
+<!-- Process Timeline -->
+<section class="process-section" #timelineSection>
   <div class="container">
     <app-section-header
       title="Our Process"
@@ -130,12 +270,20 @@
       description="A structured approach to deliver excellence"
     ></app-section-header>
 
-    <div class="process-grid">
-      <div class="process-step" *ngFor="let step of processSteps" [@fadeInUp]>
-        <div class="step-number">{{ step.number }}</div>
-        <h3>{{ step.title }}</h3>
-        <p>{{ step.description }}</p>
-        <div class="step-line" *ngIf="!isLastStep(step)"></div>
+    <div class="process-timeline">
+      <div
+        class="timeline-step"
+        *ngFor="let step of processSteps; let i = index"
+        [class.visible]="isTimelineStepVisible(i)"
+      >
+        <div class="timeline-dot">
+          <span class="step-number">{{ step.number }}</span>
+        </div>
+        <div class="timeline-content">
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.description }}</p>
+        </div>
+        <div class="timeline-connector" *ngIf="!isLastStep(step)" aria-hidden="true"></div>
       </div>
     </div>
   </div>
@@ -158,7 +306,10 @@
     </div>
 
     <div class="portfolio-cta">
-      <a routerLink="/portfolio" class="btn btn-outline">View Full Portfolio →</a>
+      <a routerLink="/portfolio" class="btn btn-outline">
+        View Full Portfolio
+        <span class="btn-icon" aria-hidden="true">→</span>
+      </a>
     </div>
   </div>
 </section>
@@ -172,6 +323,11 @@
       description="Real feedback from businesses we've helped grow"
     ></app-section-header>
 
+    <div class="testimonials-rating" appScrollReveal>
+      <span class="rating-badge" aria-label="Average rating 4.9 out of 5">★ 4.9/5</span>
+      <span>Customer satisfaction based on 30+ completed projects</span>
+    </div>
+
     <div class="testimonials-grid" [@staggerCards]="testimonials.length">
       <app-testimonial-card
         *ngFor="let testimonial of testimonials"
@@ -184,10 +340,22 @@
 <!-- CTA Section -->
 <section class="cta-section">
   <div class="container cta-container">
-    <div class="cta-content">
+    <div class="cta-content" appScrollReveal>
       <h2>Ready to Grow Your Business?</h2>
       <p>Let's discuss how we can help you achieve your digital goals.</p>
-      <a routerLink="/contact" class="btn btn-primary btn-large">Get Started Today</a>
+      <p class="response-note">
+        <span aria-hidden="true">⏱</span>
+        Typically replies within 1 business day
+      </p>
+      <div class="cta-buttons">
+        <a routerLink="/contact" class="btn btn-primary btn-large">
+          Get Started Today
+          <span class="btn-icon" aria-hidden="true">→</span>
+        </a>
+        <a routerLink="/contact" class="btn btn-outline btn-large">
+          Schedule a Discovery Call
+        </a>
+      </div>
     </div>
   </div>
 </section>

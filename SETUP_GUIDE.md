@@ -464,7 +464,7 @@ File: `src/environments/environment.prod.ts`
 ```typescript
 export const environment = {
   production: true,
-  apiUrl: 'https://api.techzeno.com',
+  apiUrl: 'https://www.techzenosolutions.com/api',
   appName: 'Techzeno Solutions',
   appVersion: '1.0.0'
 };
@@ -628,7 +628,7 @@ getSafeUrl(url: string) {
 ## Support & Contact
 
 For issues or questions:
-- 📧 Email: support@techzeno.com
+- 📧 Email: info@techzenosolutions.com
 - 🐛 Issue Tracker: GitHub Issues
 - 💬 Discussions: GitHub Discussions
 

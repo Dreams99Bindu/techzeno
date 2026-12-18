@@ -2,7 +2,7 @@
 <section class="portfolio-hero">
   <div class="container" [@fadeInUp]>
     <h1>Our Portfolio</h1>
-    <p>Showcasing successful projects that drive results</p>
+    <p>Showcasing successful projects that drive measurable business results</p>
   </div>
 </section>
 
@@ -15,12 +15,30 @@
       description="A collection of successful projects across various industries"
     ></app-section-header>
 
-    <div class="portfolio-grid" [@staggerCards]="projects.length">
+    <div class="category-filters" role="tablist" aria-label="Filter projects by category">
+      <button
+        *ngFor="let category of categories"
+        type="button"
+        class="filter-btn"
+        [class.active]="activeCategory === category"
+        (click)="filterByCategory(category)"
+        role="tab"
+        [attr.aria-selected]="activeCategory === category"
+      >
+        {{ category }}
+      </button>
+    </div>
+
+    <div class="portfolio-grid" [@staggerCards]="filteredProjects.length">
       <app-portfolio-card
-        *ngFor="let project of projects"
+        *ngFor="let project of filteredProjects"
         [project]="project"
       ></app-portfolio-card>
     </div>
+
+    <p class="empty-state" *ngIf="filteredProjects.length === 0">
+      No projects found in this category.
+    </p>
   </div>
 </section>
 
@@ -35,32 +53,32 @@
 
     <div class="benefits-grid">
       <div class="benefit-card" [@fadeInUp]>
-        <div class="benefit-icon">📊</div>
+        <div class="benefit-icon" aria-hidden="true">📊</div>
         <h3>Data-Driven Approach</h3>
         <p>Every project is guided by data insights to ensure maximum impact on your business goals.</p>
       </div>
       <div class="benefit-card" [@fadeInUp]>
-        <div class="benefit-icon">⚡</div>
+        <div class="benefit-icon" aria-hidden="true">⚡</div>
         <h3>Performance First</h3>
         <p>We build fast-loading, optimized websites that provide excellent user experience.</p>
       </div>
       <div class="benefit-card" [@fadeInUp]>
-        <div class="benefit-icon">🎨</div>
+        <div class="benefit-icon" aria-hidden="true">🎨</div>
         <h3>Beautiful Design</h3>
         <p>Modern, professional designs that reflect your brand and engage your audience.</p>
       </div>
       <div class="benefit-card" [@fadeInUp]>
-        <div class="benefit-icon">📱</div>
+        <div class="benefit-icon" aria-hidden="true">📱</div>
         <h3>Mobile First</h3>
         <p>All our websites are fully responsive and optimized for mobile devices.</p>
       </div>
       <div class="benefit-card" [@fadeInUp]>
-        <div class="benefit-icon">🔒</div>
+        <div class="benefit-icon" aria-hidden="true">🔒</div>
         <h3>Secure & Reliable</h3>
         <p>Enterprise-grade security and reliability to protect your business and data.</p>
       </div>
       <div class="benefit-card" [@fadeInUp]>
-        <div class="benefit-icon">🚀</div>
+        <div class="benefit-icon" aria-hidden="true">🚀</div>
         <h3>Continuous Support</h3>
         <p>Ongoing maintenance and support to ensure your website stays current and performing.</p>
       </div>
@@ -74,7 +92,7 @@
     <div class="cta-content">
       <h2>Ready to Start Your Project?</h2>
       <p>Let's create something amazing together.</p>
-      <a href="/contact" class="btn btn-primary btn-large">Get Started Now</a>
+      <a routerLink="/contact" class="btn btn-primary btn-large">Get Started Now</a>
     </div>
   </div>
 </section>

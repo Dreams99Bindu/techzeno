@@ -1,15 +1,17 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { trigger, transition, style, animate, stagger, query } from '@angular/animations';
 import { PortfolioCardComponent } from '../../shared/components/portfolio-card/portfolio-card.component';
 import { SectionHeaderComponent } from '../../shared/components/section-header/section-header.component';
 import { PortfolioService } from '../../services/portfolio.service';
 import { PortfolioProject } from '../../models/portfolio.model';
+import { PORTFOLIO_CATEGORIES } from '../../services/mock-data/mock-data';
 
 @Component({
   selector: 'app-portfolio',
   standalone: true,
-  imports: [CommonModule, PortfolioCardComponent, SectionHeaderComponent],
+  imports: [CommonModule, RouterLink, PortfolioCardComponent, SectionHeaderComponent],
   templateUrl: './portfolio.component.html',
   styleUrls: ['./portfolio.component.scss'],
   animations: [
@@ -17,8 +19,8 @@ import { PortfolioProject } from '../../models/portfolio.model';
       transition('* => *', [
         query(':enter', [
           style({ opacity: 0, transform: 'translateY(20px)' }),
-          stagger('100ms', [
-            animate('600ms ease-out', style({ opacity: 1, transform: 'translateY(0)' }))
+          stagger('80ms', [
+            animate('500ms ease-out', style({ opacity: 1, transform: 'translateY(0)' }))
           ])
         ], { optional: true })
       ])
@@ -33,6 +35,9 @@ import { PortfolioProject } from '../../models/portfolio.model';
 })
 export class PortfolioComponent implements OnInit {
   projects: PortfolioProject[] = [];
+  filteredProjects: PortfolioProject[] = [];
+  categories = PORTFOLIO_CATEGORIES;
+  activeCategory = 'All';
   isLoading = true;
 
   constructor(private portfolioService: PortfolioService) {}
@@ -40,7 +45,17 @@ export class PortfolioComponent implements OnInit {
   ngOnInit(): void {
     this.portfolioService.getProjects().subscribe(projects => {
       this.projects = projects;
+      this.filteredProjects = projects;
       this.isLoading = false;
     });
+  }
+
+  filterByCategory(category: string): void {
+    this.activeCategory = category;
+    if (category === 'All') {
+      this.filteredProjects = [...this.projects];
+    } else {
+      this.filteredProjects = this.projects.filter(p => p.category === category);
+    }
   }
 }

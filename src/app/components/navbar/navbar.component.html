@@ -1,15 +1,15 @@
-<nav class="navbar" [class.scrolled]="isScrolled">
+<nav class="navbar" [class.scrolled]="isScrolled" aria-label="Main navigation">
   <div class="navbar-container">
     <!-- Logo -->
     <div class="navbar-logo">
-      <a routerLink="/">
-        <span class="logo-icon">⚡</span>
+      <a routerLink="/" aria-label="Techzeno Solutions - Home">
+        <span class="logo-icon" aria-hidden="true">⚡</span>
         <span class="logo-text">Techzeno Solutions</span>
       </a>
     </div>
 
     <!-- Desktop Navigation -->
-    <ul class="nav-menu" [class.active]="isMenuOpen">
+    <ul class="nav-menu" [class.active]="isMenuOpen" role="menubar">
       <li class="nav-item" *ngFor="let link of navLinks">
         <a 
           [routerLink]="link.path" 
@@ -33,10 +33,17 @@
     </ul>
 
     <!-- Hamburger Menu -->
-    <div class="hamburger" [class.active]="isMenuOpen" (click)="toggleMenu()">
+    <button
+      type="button"
+      class="hamburger"
+      [class.active]="isMenuOpen"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="isMenuOpen"
+      aria-label="Toggle navigation menu"
+    >
       <span></span>
       <span></span>
       <span></span>
-    </div>
+    </button>
   </div>
 </nav>

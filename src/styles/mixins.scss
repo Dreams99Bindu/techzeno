@@ -94,11 +94,62 @@
   @include button-base;
   background: linear-gradient(135deg, $primary-blue, $secondary-blue);
   color: $text-white;
+  box-shadow: 0 4px 16px rgba($primary-blue, 0.25);
 
   &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba($primary-blue, 0.3);
+    transform: translateY(-3px);
+    box-shadow: $shadow-glow-lg;
   }
+
+  &:active {
+    transform: translateY(-1px);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+@mixin button-outline {
+  @include button-base;
+  border: 2px solid rgba($primary-blue, 0.6);
+  color: $primary-blue;
+  background: rgba($primary-blue, 0.05);
+
+  &:hover {
+    background: rgba($primary-blue, 0.12);
+    border-color: $primary-blue;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba($primary-blue, 0.15);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+@mixin glass-card($blur: 16px) {
+  background: $glass-bg;
+  border: 1px solid $glass-border;
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 $glass-highlight;
+}
+
+@mixin glow-orb($size: 400px, $color: $glow-primary, $opacity: 0.12) {
+  position: absolute;
+  width: $size;
+  height: $size;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba($color, $opacity), transparent 70%);
+  pointer-events: none;
+  filter: blur(40px);
 }
 
 // Container

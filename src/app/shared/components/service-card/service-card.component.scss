@@ -2,9 +2,8 @@
 @import '../../../../styles/mixins.scss';
 
 .service-card {
-  background: linear-gradient(135deg, rgba($dark-card, 0.8), rgba($dark-card-secondary, 0.8));
-  border: 1px solid rgba($primary-blue, 0.2);
-  border-radius: 12px;
+  @include glass-card(12px);
+  border-radius: $border-radius-lg;
   padding: 2rem;
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
@@ -95,19 +94,55 @@ h3 {
   }
 }
 
+.tech-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+
+  .tech-badge {
+    background: rgba($secondary-blue, 0.1);
+    color: $secondary-blue;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    border: 1px solid rgba($secondary-blue, 0.2);
+    transition: all $transition-base;
+  }
+}
+
+.service-card:hover .tech-badge {
+  border-color: rgba($secondary-blue, 0.4);
+}
+
 .learn-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
   background: linear-gradient(135deg, $primary-blue, $secondary-blue);
   color: $text-white;
   border: none;
   padding: 0.8rem 1.5rem;
-  border-radius: 6px;
+  border-radius: $border-radius-md;
   cursor: pointer;
   font-weight: 600;
-  transition: all 0.3s ease;
+  text-decoration: none;
+  transition: all $transition-base;
   margin-top: 1rem;
   width: 100%;
 
   &:hover {
-    box-shadow: 0 10px 25px rgba($primary-blue, 0.3);
+    box-shadow: $shadow-glow;
+    transform: translateY(-2px);
+
+    span {
+      transform: translateX(3px);
+    }
+  }
+
+  span {
+    transition: transform $transition-base;
   }
 }

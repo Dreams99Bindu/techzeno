@@ -140,6 +140,58 @@
   }
 }
 
+.comparison-section {
+  padding: 4rem 2rem;
+
+  .container {
+    max-width: $max-width;
+    margin: 0 auto;
+  }
+
+  .comparison-table-wrapper {
+    overflow-x: auto;
+    border-radius: $border-radius-lg;
+    border: 1px solid rgba($primary-blue, 0.15);
+  }
+
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    @include glass-card(8px);
+
+    th, td {
+      padding: 1rem 1.25rem;
+      text-align: center;
+      border-bottom: 1px solid rgba($primary-blue, 0.08);
+    }
+
+    thead th {
+      color: $text-white;
+      font-weight: 600;
+      font-size: 0.95rem;
+      background: rgba($primary-blue, 0.1);
+    }
+
+    tbody th {
+      text-align: left;
+      color: $text-light;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    tbody td {
+      color: $text-light;
+      font-size: 0.9rem;
+    }
+
+    .highlight-col {
+      background: rgba($primary-blue, 0.08);
+      color: $secondary-blue;
+      font-weight: 600;
+    }
+  }
+}
+
 .faq-section {
   padding: 6rem 2rem;
 
@@ -148,42 +200,72 @@
     margin: 0 auto;
   }
 
-  .faq-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-    gap: 2.5rem;
-
-    @media (max-width: $mobile-breakpoint) {
-      grid-template-columns: 1fr;
-      gap: 2rem;
-    }
+  .faq-accordion {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
   }
 
   .faq-item {
-    background: linear-gradient(135deg, rgba($dark-card, 0.8), rgba($dark-card-secondary, 0.8));
-    border: 1px solid rgba($primary-blue, 0.2);
-    border-radius: 12px;
-    padding: 2rem;
-    transition: all 0.4s ease;
+    @include glass-card(8px);
+    border-radius: $border-radius-lg;
+    overflow: hidden;
+    transition: all $transition-base;
+
+    &.open {
+      border-color: rgba($primary-blue, 0.35);
+    }
+  }
+
+  .faq-question {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    background: none;
+    border: none;
+    color: $text-white;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    min-height: 48px;
+    transition: color $transition-base;
 
     &:hover {
-      border-color: $primary-blue;
-      box-shadow: 0 15px 35px rgba($primary-blue, 0.1);
+      color: $secondary-blue;
     }
 
-    h3 {
-      color: $text-white;
-      margin: 0 0 1rem 0;
-      font-weight: 600;
-      font-size: 1.1rem;
+    .faq-icon {
+      font-size: 1.25rem;
+      color: $primary-blue;
+      flex-shrink: 0;
     }
+  }
+
+  .faq-answer {
+    padding: 0 1.5rem 1.25rem;
 
     p {
       color: $text-light;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       line-height: 1.6;
       margin: 0;
     }
+  }
+}
+
+.faq-link {
+  margin-top: 1rem !important;
+  font-size: 0.9rem !important;
+
+  a {
+    color: $text-white;
+    text-decoration: underline;
   }
 }
 

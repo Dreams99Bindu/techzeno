@@ -24,6 +24,38 @@
   </div>
 </section>
 
+<!-- Comparison Table -->
+<section class="comparison-section" appScrollReveal>
+  <div class="container">
+    <app-section-header
+      title="Plan Comparison"
+      subtitle="Compare Features"
+      description="See what's included in each plan at a glance"
+    ></app-section-header>
+
+    <div class="comparison-table-wrapper">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th scope="col">Feature</th>
+            <th scope="col">Starter</th>
+            <th scope="col" class="highlight-col">Professional</th>
+            <th scope="col">Enterprise</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of comparisonFeatures">
+            <th scope="row">{{ row.name }}</th>
+            <td>{{ formatComparisonValue(row.starter) }}</td>
+            <td class="highlight-col">{{ formatComparisonValue(row.professional) }}</td>
+            <td>{{ formatComparisonValue(row.enterprise) }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
 <!-- What's Included -->
 <section class="whats-included">
   <div class="container">
@@ -35,32 +67,32 @@
 
     <div class="features-grid">
       <div class="feature-item" [@fadeInUp]>
-        <span class="feature-icon">✓</span>
+        <span class="feature-icon" aria-hidden="true">✓</span>
         <h3>Responsive Design</h3>
         <p>Mobile-friendly design that works on all devices</p>
       </div>
       <div class="feature-item" [@fadeInUp]>
-        <span class="feature-icon">✓</span>
+        <span class="feature-icon" aria-hidden="true">✓</span>
         <h3>SEO Optimization</h3>
         <p>Basic SEO setup to help you rank better</p>
       </div>
       <div class="feature-item" [@fadeInUp]>
-        <span class="feature-icon">✓</span>
+        <span class="feature-icon" aria-hidden="true">✓</span>
         <h3>Fast Performance</h3>
         <p>Optimized for speed and performance</p>
       </div>
       <div class="feature-item" [@fadeInUp]>
-        <span class="feature-icon">✓</span>
+        <span class="feature-icon" aria-hidden="true">✓</span>
         <h3>Security</h3>
         <p>SSL certificate and security best practices</p>
       </div>
       <div class="feature-item" [@fadeInUp]>
-        <span class="feature-icon">✓</span>
+        <span class="feature-icon" aria-hidden="true">✓</span>
         <h3>Analytics</h3>
         <p>Google Analytics setup and integration</p>
       </div>
       <div class="feature-item" [@fadeInUp]>
-        <span class="feature-icon">✓</span>
+        <span class="feature-icon" aria-hidden="true">✓</span>
         <h3>Support</h3>
         <p>Email support included with all plans</p>
       </div>
@@ -69,7 +101,7 @@
 </section>
 
 <!-- FAQ Section -->
-<section class="faq-section">
+<section class="faq-section" id="faq">
   <div class="container">
     <app-section-header
       title="Frequently Asked Questions"
@@ -77,10 +109,26 @@
       description="Answers to common questions about our services"
     ></app-section-header>
 
-    <div class="faq-grid">
-      <div class="faq-item" *ngFor="let faq of faqs; let i = index" [@fadeInUp]>
-        <h3>{{ faq.question }}</h3>
-        <p>{{ faq.answer }}</p>
+    <div class="faq-accordion">
+      <div
+        class="faq-item"
+        *ngFor="let faq of faqs; let i = index"
+        [class.open]="isFaqOpen(i)"
+        appScrollReveal
+        [scrollRevealDelay]="i * 60 + 'ms'"
+      >
+        <button
+          type="button"
+          class="faq-question"
+          (click)="toggleFaq(i)"
+          [attr.aria-expanded]="isFaqOpen(i)"
+        >
+          {{ faq.question }}
+          <span class="faq-icon" aria-hidden="true">{{ isFaqOpen(i) ? '−' : '+' }}</span>
+        </button>
+        <div class="faq-answer" *ngIf="isFaqOpen(i)">
+          <p>{{ faq.answer }}</p>
+        </div>
       </div>
     </div>
   </div>
@@ -92,7 +140,10 @@
     <div class="cta-content">
       <h2>Ready to Get Started?</h2>
       <p>Choose your plan and let's build something great together.</p>
-      <a href="/contact" class="btn btn-primary btn-large">Contact Us Today</a>
+      <a routerLink="/contact" class="btn btn-primary btn-large">Contact Us Today</a>
+      <p class="faq-link">
+        Have questions? <a routerLink="/pricing" fragment="faq">Browse our FAQ</a>
+      </p>
     </div>
   </div>
 </section>

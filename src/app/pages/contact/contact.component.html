@@ -62,7 +62,7 @@
               type="tel"
               id="phone"
               formControlName="phone"
-              placeholder="+91 98765 43210"
+              placeholder="+91 63749 23414"
               [class.error]="contactForm.get('phone')?.invalid && contactForm.get('phone')?.touched"
             >
             <span class="error-message" *ngIf="contactForm.get('phone')?.invalid && contactForm.get('phone')?.touched">
@@ -105,7 +105,9 @@
             type="submit"
             class="submit-btn"
             [disabled]="isSubmitting"
+            [class.loading]="isSubmitting"
           >
+            <span class="btn-spinner" *ngIf="isSubmitting" aria-hidden="true"></span>
             {{ isSubmitting ? 'Sending...' : 'Send Message' }}
           </button>
         </form>
@@ -135,13 +137,34 @@
         <!-- Additional Info -->
         <div class="additional-info">
           <h3>Response Time</h3>
-          <p>We typically respond to all inquiries within 24 hours during business days.</p>
-          
-          <h3 style="margin-top: 2rem;">Working Hours</h3>
+          <p class="response-highlight">
+            <span aria-hidden="true">⏱</span>
+            Typically replies within 1 business day
+          </p>
+
+          <h3>Working Hours</h3>
           <p>Monday - Friday: 9:00 AM - 6:00 PM IST</p>
           <p>Saturday: 10:00 AM - 3:00 PM IST</p>
+          <p>Sunday: Closed</p>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- Map Section -->
+<section class="map-section" aria-label="Office location">
+  <div class="container">
+    <h2>Visit Our Office</h2>
+    <p class="map-address">07, PN Nagar, JJ Nagar Road, Kuniyamuthur, Coimbatore, 641008</p>
+    <div class="map-wrapper">
+      <iframe
+        title="Techzeno Solutions office location on Google Maps"
+        src="https://maps.google.com/maps?q=07+PN+Nagar+JJ+Nagar+Road+Kuniyamuthur+Coimbatore+641008&t=&z=14&ie=UTF8&iwloc=&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen
+      ></iframe>
     </div>
   </div>
 </section>

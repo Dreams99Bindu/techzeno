@@ -2,6 +2,10 @@
 
 .main-content {
   min-height: calc(100vh - 200px);
+
+  @media (max-width: $tablet-breakpoint) {
+    padding-bottom: 5rem;
+  }
 }
 
 .loading-bar {

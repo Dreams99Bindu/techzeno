@@ -1,0 +1,71 @@
+<!-- Mobile sticky CTA -->
+<div class="mobile-sticky-cta" aria-label="Quick actions">
+  <a routerLink="/contact" class="sticky-quote-btn">
+    Get a Quote
+    <span aria-hidden="true">→</span>
+  </a>
+</div>
+
+<!-- Floating action buttons -->
+<div class="fab-group" aria-label="Floating actions">
+  <button
+    type="button"
+    class="fab fab-quote"
+    (click)="openLeadModal()"
+    aria-label="Request a free consultation"
+    title="Book Free Consultation"
+  >
+    <span aria-hidden="true">📋</span>
+  </button>
+
+  <a
+    [href]="whatsappUrl"
+    class="fab fab-whatsapp"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat on WhatsApp"
+    title="Chat on WhatsApp"
+  >
+    <span aria-hidden="true">💬</span>
+  </a>
+
+  <button
+    type="button"
+    class="fab fab-top"
+    [class.visible]="showBackToTop"
+    (click)="scrollToTop()"
+    aria-label="Back to top"
+    title="Back to top"
+  >
+    <span aria-hidden="true">↑</span>
+  </button>
+</div>
+
+<!-- Lead capture modal -->
+<div
+  class="lead-modal-overlay"
+  *ngIf="showLeadModal"
+  (click)="closeLeadModal()"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="lead-modal-title"
+>
+  <div class="lead-modal" (click)="$event.stopPropagation()">
+    <button type="button" class="modal-close" (click)="closeLeadModal()" aria-label="Close modal">×</button>
+    <h2 id="lead-modal-title">Book a Free Consultation</h2>
+    <p class="modal-subtitle">Tell us about your project and we'll respond within 1 business day.</p>
+    <div class="modal-actions">
+      <a routerLink="/contact" class="btn btn-primary" (click)="closeLeadModal()">
+        Start Your Inquiry
+        <span class="btn-icon" aria-hidden="true">→</span>
+      </a>
+      <a [href]="whatsappUrl" class="btn btn-outline" target="_blank" rel="noopener noreferrer" (click)="closeLeadModal()">
+        Chat on WhatsApp
+      </a>
+    </div>
+    <p class="response-time">
+      <span aria-hidden="true">⏱</span>
+      Typically replies within 1 business day
+    </p>
+  </div>
+</div>

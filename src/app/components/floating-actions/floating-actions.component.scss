@@ -1,0 +1,199 @@
+@import '../../../styles/variables.scss';
+@import '../../../styles/mixins.scss';
+
+.mobile-sticky-cta {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  padding: 0.75rem 1rem;
+  background: rgba($dark-bg, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid rgba($primary-blue, 0.2);
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.3);
+
+  @media (max-width: $tablet-breakpoint) {
+    display: block;
+  }
+
+  .sticky-quote-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.875rem 1.5rem;
+    background: linear-gradient(135deg, $primary-blue, $secondary-blue);
+    color: $text-white;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: $border-radius-md;
+    min-height: 48px;
+    transition: transform $transition-base;
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+}
+
+.fab-group {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 998;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  @media (max-width: $tablet-breakpoint) {
+    bottom: 5.5rem;
+    right: 1rem;
+  }
+}
+
+.fab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 1.25rem;
+  transition: all $transition-base;
+  box-shadow: $shadow-lg;
+
+  &:hover {
+    transform: translateY(-3px) scale(1.05);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.fab-quote {
+  background: linear-gradient(135deg, $primary-blue, darken($secondary-blue, 5%));
+  color: $text-white;
+}
+
+.fab-whatsapp {
+  background: #25d366;
+  color: $text-white;
+}
+
+.fab-top {
+  background: rgba($dark-card, 0.95);
+  color: $text-white;
+  border: 1px solid rgba($primary-blue, 0.3);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  pointer-events: none;
+
+  &.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+}
+
+.lead-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  animation: fadeIn 0.25s ease;
+}
+
+.lead-modal {
+  @include glass-card(20px);
+  border-radius: $border-radius-xl;
+  padding: 2.5rem 2rem;
+  max-width: 440px;
+  width: 100%;
+  position: relative;
+  text-align: center;
+  animation: slideUp 0.3s ease;
+
+  h2 {
+    color: $text-white;
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .modal-subtitle {
+    color: $text-light;
+    font-size: 0.95rem;
+    margin-bottom: 1.75rem;
+    line-height: $line-height-relaxed;
+  }
+
+  .modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .response-time {
+    color: $text-muted;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+  }
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba($primary-blue, 0.1);
+  border: none;
+  color: $text-light;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: all $transition-base;
+
+  &:hover {
+    background: rgba($primary-blue, 0.2);
+    color: $text-white;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lead-modal-overlay,
+  .lead-modal,
+  .fab {
+    animation: none;
+    transition: none;
+  }
+}

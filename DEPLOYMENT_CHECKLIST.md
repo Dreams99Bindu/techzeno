@@ -275,9 +275,9 @@ import axios from 'axios';
 submitContact(request: ContactRequest): Observable<ContactResponse> {
   return from(axios.post('https://api.sendgrid.com/v3/mail/send', {
     personalizations: [{
-      to: [{ email: 'info@techzeno.com' }],
+      to: [{ email: 'info@techzenosolutions.com' }],
     }],
-    from: { email: 'noreply@techzeno.com' },
+    from: { email: 'noreply@techzenosolutions.com' },
     subject: 'New Contact Request',
     content: [{
       type: 'text/plain',
@@ -334,8 +334,8 @@ submitContact(request: ContactRequest): Observable<ContactResponse> {
 ### 3. Environment Variables
 ```bash
 # Create .env file (add to .gitignore)
-ANGULAR_APP_API_URL=https://api.techzeno.com
-ANGULAR_APP_CONTACT_EMAIL=info@techzeno.com
+ANGULAR_APP_API_URL=https://www.techzenosolutions.com/api
+ANGULAR_APP_CONTACT_EMAIL=info@techzenosolutions.com
 
 # Reference in code
 const apiUrl = process.env['ANGULAR_APP_API_URL'];

@@ -1,12 +1,14 @@
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { trigger, transition, style, animate } from '@angular/animations';
 import { PortfolioProject } from '../../../models/portfolio.model';
+import { ScrollRevealDirective } from '../../directives/scroll-reveal.directive';
 
 @Component({
   selector: 'app-portfolio-card',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink, ScrollRevealDirective],
   templateUrl: './portfolio-card.component.html',
   styleUrls: ['./portfolio-card.component.scss'],
   animations: [

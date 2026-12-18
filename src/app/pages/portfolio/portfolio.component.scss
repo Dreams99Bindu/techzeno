@@ -63,6 +63,44 @@
     margin: 0 auto;
   }
 
+  .category-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .filter-btn {
+    padding: 0.5rem 1rem;
+    background: rgba($primary-blue, 0.08);
+    border: 1px solid rgba($primary-blue, 0.2);
+    border-radius: 50px;
+    color: $text-light;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all $transition-base;
+    min-height: 44px;
+
+    &:hover,
+    &.active {
+      background: rgba($primary-blue, 0.15);
+      border-color: $primary-blue;
+      color: $text-white;
+    }
+
+    &.active {
+      background: linear-gradient(135deg, rgba($primary-blue, 0.25), rgba($secondary-blue, 0.1));
+    }
+  }
+
+  .empty-state {
+    text-align: center;
+    color: $text-muted;
+    padding: 2rem;
+  }
+
   .portfolio-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));

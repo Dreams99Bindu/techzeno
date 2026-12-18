@@ -1,15 +1,17 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { trigger, transition, style, animate, stagger, query } from '@angular/animations';
 import { PricingCardComponent } from '../../shared/components/pricing-card/pricing-card.component';
 import { SectionHeaderComponent } from '../../shared/components/section-header/section-header.component';
+import { ScrollRevealDirective } from '../../shared/directives/scroll-reveal.directive';
 import { PricingService } from '../../services/pricing.service';
 import { PricingPlan } from '../../models/pricing.model';
 
 @Component({
   selector: 'app-pricing',
   standalone: true,
-  imports: [CommonModule, PricingCardComponent, SectionHeaderComponent],
+  imports: [CommonModule, RouterLink, PricingCardComponent, SectionHeaderComponent, ScrollRevealDirective],
   templateUrl: './pricing.component.html',
   styleUrls: ['./pricing.component.scss'],
   animations: [
@@ -34,6 +36,18 @@ import { PricingPlan } from '../../models/pricing.model';
 export class PricingComponent implements OnInit {
   plans: PricingPlan[] = [];
   isLoading = true;
+  openFaqIndex: number | null = null;
+
+  comparisonFeatures = [
+    { name: 'Pages', starter: '5', professional: 'Unlimited', enterprise: 'Unlimited' },
+    { name: 'Responsive Design', starter: true, professional: true, enterprise: true },
+    { name: 'Contact Form', starter: true, professional: true, enterprise: true },
+    { name: 'Blog System', starter: false, professional: true, enterprise: true },
+    { name: 'SEO Optimization', starter: 'Basic', professional: 'Advanced', enterprise: 'Advanced' },
+    { name: 'Admin Dashboard', starter: false, professional: false, enterprise: true },
+    { name: 'API Integrations', starter: false, professional: false, enterprise: true },
+    { name: 'Support Duration', starter: '1 Month', professional: '3 Months', enterprise: 'Ongoing' }
+  ];
 
   faqs = [
     {
@@ -72,6 +86,17 @@ export class PricingComponent implements OnInit {
   }
 
   toggleFaq(index: number): void {
-    // FAQ toggle functionality
+    this.openFaqIndex = this.openFaqIndex === index ? null : index;
+  }
+
+  isFaqOpen(index: number): boolean {
+    return this.openFaqIndex === index;
+  }
+
+  formatComparisonValue(value: boolean | string): string {
+    if (typeof value === 'boolean') {
+      return value ? '✓' : '—';
+    }
+    return value;
   }
 }

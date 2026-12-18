@@ -32,26 +32,26 @@ export class ContactComponent implements OnInit {
     {
       icon: '📧',
       title: 'Email',
-      value: 'info@techzeno.com',
-      link: 'mailto:info@techzeno.com'
+      value: 'info@techzenosolutions.com',
+      link: 'mailto:info@techzenosolutions.com'
     },
     {
       icon: '📞',
       title: 'Phone',
-      value: '+91 98765 43210',
-      link: 'tel:+919876543210'
+      value: '+91 63749 23414',
+      link: 'tel:+916374923414'
     },
     {
       icon: '💬',
       title: 'WhatsApp',
       value: 'Chat with us',
-      link: 'https://wa.me/919876543210'
+      link: 'https://wa.me/916374923414'
     },
     {
       icon: '📍',
       title: 'Address',
-      value: 'Techzeno Solutions, New Delhi, India',
-      link: '#'
+      value: '07, PN Nagar, JJ Nagar Road, Kuniyamuthur, Coimbatore, 641008',
+      link: 'https://maps.google.com/?q=07+PN+Nagar+JJ+Nagar+Road+Kuniyamuthur+Coimbatore+641008'
     }
   ];
 

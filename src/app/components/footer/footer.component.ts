@@ -17,7 +17,16 @@ export class FooterComponent {
     { label: 'About', path: '/about' },
     { label: 'Services', path: '/services' },
     { label: 'Portfolio', path: '/portfolio' },
-    { label: 'Pricing', path: '/pricing' }
+    { label: 'Pricing', path: '/pricing' },
+    { label: 'Contact', path: '/contact' }
+  ];
+
+  companyLinks = [
+    { label: 'About Us', path: '/about' },
+    { label: 'Our Process', path: '/services' },
+    { label: 'Portfolio', path: '/portfolio' },
+    { label: 'Pricing', path: '/pricing' },
+    { label: 'Get a Quote', path: '/contact' }
   ];
 
   services = [
@@ -29,9 +38,9 @@ export class FooterComponent {
   ];
 
   socials = [
-    { icon: '🔗', label: 'LinkedIn', url: '#' },
-    { icon: '𝕏', label: 'Twitter', url: '#' },
-    { icon: '🐙', label: 'GitHub', url: '#' },
-    { icon: '📘', label: 'Facebook', url: '#' }
+    { icon: '🔗', label: 'LinkedIn', url: 'https://linkedin.com' },
+    { icon: '𝕏', label: 'Twitter', url: 'https://twitter.com' },
+    { icon: '🐙', label: 'GitHub', url: 'https://github.com' },
+    { icon: '📘', label: 'Facebook', url: 'https://facebook.com' }
   ];
 }
